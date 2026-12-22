@@ -1,0 +1,47 @@
+{
+  "name": "never-forget-ai",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "web": "expo start --web",
+    "test": "TZ=America/New_York node --experimental-strip-types lib/recurrence.test.ts && node --experimental-strip-types lib/mileage.test.ts && node --experimental-strip-types lib/geofence-rules.test.ts && node --experimental-strip-types lib/schedule-rules.test.ts",
+    "typecheck": "tsc --noEmit",
+    "export:web": "expo export --platform web"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "*",
+    "@react-native-community/datetimepicker": "*",
+    "@supabase/supabase-js": "^2.45.0",
+    "expo": "*",
+    "expo-constants": "*",
+    "expo-notifications": "*",
+    "expo-router": "*",
+    "expo-speech-recognition": "*",
+    "expo-status-bar": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*",
+    "react-native-screens": "*",
+    "react-native-url-polyfill": "^2.0.0",
+    "@expo/vector-icons": "*",
+    "expo-location": "*",
+    "expo-task-manager": "*",
+    "expo-document-picker": "*",
+    "react-native-maps": "*",
+    "react-dom": "*",
+    "react-native-web": "*",
+    "@expo/metro-runtime": "*",
+    "expo-linking": "*"
+  },
+  "devDependencies": {
+    "@types/react": "*",
+    "typescript": "*"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

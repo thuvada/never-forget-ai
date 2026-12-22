@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "Never Forget AI",
+    "slug": "never-forget-ai",
+    "scheme": "neverforgetai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.neverforgetai.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Used only when you tap the microphone to dictate a reminder.",
+        "NSSpeechRecognitionUsageDescription": "Used to turn your voice into a reminder.",
+        "NSLocationWhenInUseUsageDescription": "Used to find places near you and set up location reminders.",
+        "NSLocationAlwaysAndWhenInUsePermission": "Used so reminders can trigger when you arrive at or leave saved places, even when the app is closed.",
+        "UIBackgroundModes": [
+          "location"
+        ]
+      },
+      "config": {
+        "googleMapsApiKey": "YOUR_IOS_MAPS_KEY"
+      }
+    },
+    "android": {
+      "package": "com.neverforgetai.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "RECEIVE_BOOT_COMPLETED",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR_ANDROID_MAPS_KEY"
+        }
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "color": "#0B1F3A"
+        }
+      ],
+      "expo-speech-recognition",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Used so your reminders can tell when you arrive at or leave places you saved. Location stays on your device.",
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      "expo-document-picker"
+    ],
+    "extra": {}
+  }
+}

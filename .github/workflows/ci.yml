@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npx expo install --fix
+      - name: Logic tests (recurrence, mileage, geofence, schedule)
+        run: |
+          for tz in America/New_York Asia/Colombo Pacific/Auckland; do TZ=$tz npm test; done
+      - name: Type check
+        run: npm run typecheck
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+      - run: supabase start
+      - name: Apply migrations and run RLS checks
+        run: |
+          DB=$(supabase status -o env | grep '^DB_URL' | cut -d= -f2- | tr -d '"')
+          for f in supabase/migrations/*.sql; do psql "$DB" -v ON_ERROR_STOP=1 -f "$f"; done
+          psql "$DB" -v ON_ERROR_STOP=1 -f supabase/tests/rls_test.sql
