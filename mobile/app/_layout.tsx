@@ -18,13 +18,21 @@ import { flushOutbox } from '@/lib/outbox';
 
 initNotifications();
 
+// Default ON for now (no login screen). Set EXPO_PUBLIC_GUEST_MODE=0 to bring the login page back.
+const GUEST_MODE = process.env.EXPO_PUBLIC_GUEST_MODE !== '0';
+
 export default function Root() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const segments = useSegments();
   const router = useRouter();
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session || !GUEST_MODE) return setSession(data.session);
+      // Guest mode: a real anonymous Supabase session, so RLS and saving still work without a login screen.
+      const { data: g, error } = await supabase.auth.signInAnonymously();
+      setSession(error ? null : g.session); // if anonymous sign-in is not enabled, fall back to the login screen
+    });
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => sub.subscription.unsubscribe();
   }, []);
